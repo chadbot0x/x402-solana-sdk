@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x402-solana-sdk"
+version = "0.1.0"
+description = "Universal x402 Solana micropayment SDK for Python web frameworks"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "x402 SDK Contributors"}
+]
+maintainers = [
+    {name = "x402 SDK Contributors"}
+]
+keywords = ["solana", "payments", "micropayments", "x402", "web3", "blockchain", "fastapi", "flask"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "solana>=0.30.0",
+    "solders>=0.18.0",
+    "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+fastapi = ["fastapi>=0.68.0"]
+flask = ["flask>=2.0.0"]
+all = ["fastapi>=0.68.0", "flask>=2.0.0"]
+dev = [
+    "pytest>=6.0.0",
+    "pytest-asyncio>=0.18.0",
+    "pytest-mock>=3.6.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/x402/solana-sdk"
+"Bug Reports" = "https://github.com/x402/solana-sdk/issues"
+"Source" = "https://github.com/x402/solana-sdk"
+"Documentation" = "https://github.com/x402/solana-sdk/blob/main/README.md"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["x402_sdk*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
